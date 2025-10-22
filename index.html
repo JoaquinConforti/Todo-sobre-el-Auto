@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Todo sobre el Auto — Proyecto</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- FontAwesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Leaflet CSS (map) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">🚗 Todo sobre el Auto</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto me-3">
+          <li class="nav-item"><a class="nav-link" href="#historia">Historia</a></li>
+          <li class="nav-item"><a class="nav-link" href="#partes">Partes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tipos">Tipos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#motores">Motores</a></li>
+          <li class="nav-item"><a class="nav-link" href="#marcas">Marcas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+          <li class="nav-item"><a class="nav-link" href="#comparador">Comparar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button id="themeToggle" class="btn btn-outline-warning btn-sm" title="Cambiar tema">🌙</button>
+          <a class="btn btn-warning btn-sm" href="#galeria">Ver galería</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO (imagen fija de fondo) -->
+  <header class="hero d-flex align-items-center">
+    <div class="container text-center text-white">
+      <h1 class="display-5 fw-bold">Todo sobre el Auto</h1>
+      <p class="lead">Historia, partes, motores, tecnología y mucho más — todo en una sola página.</p>
+      <a class="btn btn-lg btn-warning" href="#historia">Comenzar</a>
+    </div>
+  </header>
+
+  <main class="container my-5">
+
+    <!-- Historia (1) -->
+    <section id="historia" class="section hidden">
+      <h2>Historia del Automóvil</h2>
+      <p>Breve resumen de la evolución del auto desde los pioneros hasta la era eléctrica.</p>
+
+      <!-- Línea del tiempo interactiva -->
+      <div class="timeline mt-4">
+        <div class="timeline-item">
+          <div class="timeline-year">1886</div>
+          <div class="timeline-content">
+            <h5>Karl Benz — Primer coche moderno</h5>
+            <p>Patentó su automóvil en 1886. Fue el inicio de la industria automotriz.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">1930-50</div>
+          <div class="timeline-content">
+            <h5>Producción en masa</h5>
+            <p>Ford y otros popularizan el auto con líneas de montaje.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">1997</div>
+          <div class="timeline-content">
+            <h5>Híbridos comerciales</h5>
+            <p>Tesla y Toyota comienzan la revolución híbrida y eléctrica.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2020+</div>
+          <div class="timeline-content">
+            <h5>Autonomía y conectividad</h5>
+            <p>Autos conectados, conducción asistida y electrificación masiva.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partes (2) -->
+    <section id="partes" class="section hidden">
+      <h2>Partes Principales de un Auto</h2>
+      <div class="row mt-3">
+        <div class="col-md-6">
+          <ul class="list-group">
+            <li class="list-group-item">Motor</li>
+            <li class="list-group-item">Transmisión</li>
+            <li class="list-group-item">Frenos</li>
+            <li class="list-group-item">Suspensión</li>
+            <li class="list-group-item">Chasis</li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <p>Explicaciones breves y la opción "Mostrar más" para ampliar el contenido.</p>
+          <p id="partesExtra" class="d-none">Sistema eléctrico, dirección, escape, climatización, sistema de infoentretenimiento y más.</p>
+          <button id="btnPartesToggle" class="btn btn-outline-primary btn-sm mt-2">Mostrar más</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tipos (3) -->
+    <section id="tipos" class="section hidden">
+      <h2>Tipos de Autos</h2>
+      <div class="row cards mt-3">
+        <div class="col-sm-6 col-md-4 mb-3"><div class="card h-100 p-3"><h5>🚙 SUV</h5><p>Versatilidad y espacio.</p></div></div>
+        <div class="col-sm-6 col-md-4 mb-3"><div class="card h-100 p-3"><h5>🏎️ Deportivo</h5><p>Rendimiento y diseño.</p></div></div>
+        <div class="col-sm-6 col-md-4 mb-3"><div class="card h-100 p-3"><h5>🚗 Sedán</h5><p>Equilibrio entre confort y eficiencia.</p></div></div>
+        <div class="col-sm-6 col-md-4 mb-3"><div class="card h-100 p-3"><h5>🚐 Familiar</h5><p>Practicidad para familias.</p></div></div>
+        <div class="col-sm-6 col-md-4 mb-3"><div class="card h-100 p-3"><h5>⚡ Eléctrico</h5><p>Sostenibilidad y torque instantáneo.</p></div></div>
+        <div class="col-sm-6 col-md-4 mb-3"><div class="card h-100 p-3"><h5>🚘 Compacto</h5><p>Manejo urbano y eficiencia.</p></div></div>
+      </div>
+    </section>
+
+    <!-- Motores (4) -->
+    <section id="motores" class="section hidden">
+      <h2>Tipos de Motores</h2>
+      <p>Explicaciones cortas y curiosidades dinámicas.</p>
+      <div class="d-flex gap-2 mt-2">
+        <button id="motorBtn" class="btn btn-outline-warning btn-sm">Ver curiosidad</button>
+        <div id="datoMotor" class="align-self-center ms-2 fst-italic text-warning"></div>
+      </div>
+    </section>
+
+    <!-- Marcas (5) -->
+    <section id="marcas" class="section hidden">
+      <h2>Marcas destacadas</h2>
+      <div class="row mt-3 mb-2">
+        <div class="col-md-2 col-4 mb-2"><div class="brand">Ford</div></div>
+        <div class="col-md-2 col-4 mb-2"><div class="brand">Chevrolet</div></div>
+        <div class="col-md-2 col-4 mb-2"><div class="brand">Toyota</div></div>
+        <div class="col-md-2 col-4 mb-2"><div class="brand">Ferrari</div></div>
+        <div class="col-md-2 col-4 mb-2"><div class="brand">BMW</div></div>
+        <div class="col-md-2 col-4 mb-2"><div class="brand">Mercedes</div></div>
+      </div>
+
+      <p>Si querés las tarjetas con logo + descripción detallada, puedo añadirlas.</p>
+    </section>
+
+    <!-- Galería (6) -->
+    <section id="galeria" class="section hidden">
+      <h2>Galería de Autos</h2>
+      <div class="galeria grid mt-3">
+        <!-- imágenes de muestra (unsplash) -->
+        <img src="./auto deportivo.webp" alt="Auto deportivo">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80" alt="Auto clásico">
+        <img src="./SUV.avif" alt="SUV">
+        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&q=80" alt="Eléctrico">
+        <img src="./sedan.webp" alt="Sedán">
+        <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?w=1200&q=80" alt="Lujo">
+      </div>
+    </section>
+
+    <!-- Buscador + API real (NHTSA vPIC) (9 + 18) -->
+    <section id="api" class="section hidden">
+      <h2>Buscador y Modelos (API real)</h2>
+      <p>Busca fabricantes y modelos en tiempo real (NHTSA vPIC). Seleccioná fabricante, año y cargá modelos.</p>
+
+      <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label">Fabricante (Make)</label>
+          <select id="makeSelect" class="form-select">
+            <option value="">Cargando fabricantes...</option>
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <label class="form-label">Año</label>
+          <input id="yearInput" type="number" class="form-control" placeholder="2022" min="1886" max="2025">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Modelos</label>
+          <select id="modelSelect" class="form-select">
+            <option value="">Seleccione fabricante primero</option>
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <button id="loadModels" class="btn btn-primary w-100">Cargar modelos</button>
+        </div>
+      </div>
+
+      <div class="mt-3" id="apiResults"></div>
+    </section>
+
+    <!-- Comparador (10) -->
+    <section id="comparador" class="section hidden">
+      <h2>Comparador de Autos</h2>
+      <p>Elegí dos combinaciones (fabricante + modelo + año) y compará datos básicos.</p>
+
+      <div class="row g-2">
+        <div class="col-md-5">
+          <label>Opción A</label>
+          <select id="compMakeA" class="form-select mb-2"></select>
+          <input id="compYearA" class="form-control mb-2" placeholder="Año">
+          <select id="compModelA" class="form-select mb-2"></select>
+        </div>
+
+        <div class="col-md-5">
+          <label>Opción B</label>
+          <select id="compMakeB" class="form-select mb-2"></select>
+          <input id="compYearB" class="form-control mb-2" placeholder="Año">
+          <select id="compModelB" class="form-select mb-2"></select>
+        </div>
+
+        <div class="col-md-2 d-flex align-items-center">
+          <button id="btnCompare" class="btn btn-warning w-100">Comparar</button>
+        </div>
+      </div>
+
+      <div class="mt-3" id="compareResult"></div>
+    </section>
+
+    <!-- Contadores dinámicos (11) -->
+    <section id="stats" class="section hidden">
+      <div class="row text-center">
+        <div class="col-md-4 mb-3"><h3 id="statYears">0</h3><p>Años de historia</p></div>
+        <div class="col-md-4 mb-3"><h3 id="statMakes">0</h3><p>Fabricantes</p></div>
+        <div class="col-md-4 mb-3"><h3 id="statModels">0</h3><p>Modelos (estim.)</p></div>
+      </div>
+    </section>
+
+    <!-- Mapa interactivo (19) -->
+    <section id="mapa" class="section hidden">
+      <h2>Mapa de concesionarias / fábricas (ejemplo)</h2>
+      <div id="map" style="height:360px; border-radius:8px; overflow:hidden;"></div>
+      <p class="small mt-2">Marcadores de ejemplo — podés reemplazarlos por tus ubicaciones.</p>
+    </section>
+
+    <!-- Comentarios / valoraciones (20) -->
+    <section id="comentarios" class="section hidden">
+      <h2>Comentarios y valoraciones</h2>
+      <form id="commentForm" class="mb-3">
+        <div class="row g-2">
+          <div class="col-md-4"><input id="c-name" class="form-control" placeholder="Nombre" required></div>
+          <div class="col-md-4"><input id="c-rating" type="number" min="1" max="5" class="form-control" placeholder="Puntaje (1-5)" required></div>
+          <div class="col-md-4"><button class="btn btn-success w-100" type="submit">Enviar</button></div>
+        </div>
+        <textarea id="c-text" class="form-control mt-2" rows="3" placeholder="Tu comentario..." required></textarea>
+      </form>
+
+      <div id="commentsList"></div>
+    </section>
+
+    <!-- Contacto (6) -->
+    <section id="contacto" class="section hidden">
+      <h2>Contacto / Suscripción</h2>
+      <form id="contactForm" class="row g-3 mt-2">
+        <div class="col-md-4"><input id="contactName" class="form-control" placeholder="Nombre" required></div>
+        <div class="col-md-4"><input id="contactEmail" type="email" class="form-control" placeholder="Correo" required></div>
+        <div class="col-md-4"><button class="btn btn-primary w-100" type="submit">Suscribirme</button></div>
+        <div class="col-12"><textarea id="contactMsg" class="form-control" rows="3" placeholder="Mensaje (opcional)"></textarea></div>
+      </form>
+      <div id="contactMsgOK" class="mt-2"></div>
+    </section>
+
+  </main>
+
+  <!-- Botón ir arriba (12) -->
+  <button id="backToTop" class="btn btn-warning"><i class="fa fa-arrow-up"></i></button>
+
+  <!-- Footer -->
+  <footer class="py-3 text-center small">
+    © 2025 Todo sobre el Auto | Creado por Joaquín Conforti
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Custom script -->
+  <script src="./script.js"></script>
+</body>
+</html>
